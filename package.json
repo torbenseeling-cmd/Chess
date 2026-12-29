@@ -7,6 +7,6 @@
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --check online.js && node --test test.js"
+    "test": "node --check online.js && node --check sounds.js && node --test test.js"
   }
 }
