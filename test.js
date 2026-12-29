@@ -27,7 +27,7 @@ test('Online: two players, turn order, illegal moves, private credentials, sync 
  }finally{await new Promise(resolve=>server.close(resolve))}
 });
 
-test('Sound effects: gesture unlock, one wind per move, delayed victory, and stop',async()=>{
+test('Sound effects: gesture unlock, one wind per move, and stop',async()=>{
  const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
  const calls=[],events={},stops=[];
  class AudioMock{
@@ -41,16 +41,11 @@ test('Sound effects: gesture unlock, one wind per move, delayed victory, and sto
  await window.chessSounds.move();assert.equal(calls.length,0);
  events.click();await window.chessSounds.move();
  assert.deepEqual(calls,[['/sounds/deep-wind.mp3',12,0]]);
- await window.chessSounds.move(true);
- assert.deepEqual(calls.slice(1),[['/sounds/deep-wind.mp3',12,0],['/sounds/victory.mp3',12.6,0.32]]);
- window.chessSounds.stop();assert.equal(stops.length,3);
- const pending=window.chessSounds.move(true);window.chessSounds.stop();await pending;
- assert.equal(calls.length,3);
- await window.chessSounds.victory();
- assert.deepEqual(calls.slice(3),[['/sounds/victory.mp3',12,0.32]]);
- const pendingVictory=window.chessSounds.victory();window.chessSounds.stop();await pendingVictory;
- assert.equal(calls.length,4);
- await window.chessSounds.move('defeat');
- await window.chessSounds.defeat();
- assert.deepEqual(calls.slice(4),[['/sounds/deep-wind.mp3',12,0],['/sounds/defeat.mp3',12.6,0],['/sounds/defeat.mp3',12,0]]);
+ await window.chessSounds.move();
+ assert.deepEqual(calls.slice(1),[['/sounds/deep-wind.mp3',12,0]]);
+ window.chessSounds.stop();assert.equal(stops.length,2);
+ const pending=window.chessSounds.move();window.chessSounds.stop();await pending;
+ assert.equal(calls.length,2);
+ assert.equal(window.chessSounds.victory,undefined);
+ assert.equal(window.chessSounds.defeat,undefined);
 });

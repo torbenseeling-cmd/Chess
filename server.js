@@ -45,7 +45,7 @@ function handle(action,d){
  r.moves.push(m);r.history.push(apply(s,m));r.started=true;r.stamp=Date.now();r.claimed=outcome(r);r.rev++;return {state:snapshot(r)};
 }
 const cleanup=setInterval(()=>{let now=Date.now();for(const [code,r] of rooms)if(now-r.touched>TTL)rooms.delete(code)},60000);cleanup.unref();
-const assets={'/':['index.html','text/html; charset=utf-8'],'/index.html':['index.html','text/html; charset=utf-8'],'/online.js':['online.js','text/javascript; charset=utf-8'],'/sounds.js':['sounds.js','text/javascript; charset=utf-8'],'/sounds/deep-wind.mp3':['sounds/deep-wind.mp3','audio/mpeg'],'/sounds/victory.mp3':['sounds/victory.mp3','audio/mpeg'],'/sounds/defeat.mp3':['sounds/defeat.mp3','audio/mpeg']};
+const assets={'/':['index.html','text/html; charset=utf-8'],'/index.html':['index.html','text/html; charset=utf-8'],'/online.js':['online.js','text/javascript; charset=utf-8'],'/sounds.js':['sounds.js','text/javascript; charset=utf-8'],'/sounds/deep-wind.mp3':['sounds/deep-wind.mp3','audio/mpeg']};
 function json(res,status,data){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data))}
 const server=http.createServer(async(req,res)=>{
  try{
