@@ -51,7 +51,7 @@ const server=http.createServer(async(req,res)=>{
  try{
   let url=new URL(req.url,'http://localhost'),route=url.pathname;
   if(req.method==='GET'&&route==='/health')return json(res,200,{ok:true});
-  if(req.method==='GET'&&Object.hasOwn(assets,route)){let [file,type]=assets[route];res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});return res.end(fs.readFileSync(path.join(__dirname,file)))}
+  if(req.method==='GET'&&Object.hasOwn(assets,route)){let [file,type]=assets[route];res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});return res.end(fs.readFileSync(path.join(__dirname,file)))}
   if(req.method!=='POST'||!/^\/api\/(create|join|state|move|claim)$/.test(route))return json(res,404,{error:'Nicht gefunden.'});
   if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return json(res,415,{error:'JSON erforderlich.'});
   let chunks=[],size=0;for await(const chunk of req){size+=chunk.length;if(size>4096){json(res,413,{error:'Anfrage zu groß.'});return}chunks.push(chunk)}

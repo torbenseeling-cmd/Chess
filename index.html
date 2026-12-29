@@ -22,7 +22,7 @@
 #minima .taken .mini-piece{font-family:'DejaVu Sans','Segoe UI Symbol',serif;font-size:clamp(11px,3.8vw,19px);line-height:1.05;color:var(--white);-webkit-text-stroke:.35px #343434;display:inline-block}
 #minima .taken .mini-piece.black{color:var(--black);-webkit-text-stroke:.35px var(--fg)}
 </style>
-<script src="/sounds.js"></script>
+<script src="/sounds.js?v=3"></script>
 <script>
 const root=document.getElementById('minima');
 const themes=[
@@ -81,5 +81,5 @@ if(mode==='online'&&onlineRoom?.color===-1){let players=root.querySelectorAll('.
 if(animate&&last){let animatePiece=(f,t)=>{let a=root.querySelector(`[data-i="${f}"]`),b=root.querySelector(`[data-i="${t}"]`),p=b?.querySelector('.piece');if(a&&b&&p){let ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();p.style.zIndex=10;p.animate([{transform:`translate(${ar.left-br.left}px,${ar.top-br.top}px)`},{transform:'translate(0,0)'}],{duration:600,easing:'cubic-bezier(.25,.65,.35,1)',fill:'both'})}};animatePiece(last[0],last[1]);if(last[3]==='castle')animatePiece(last[1]>last[0]?last[0]+3:last[0]-4,last[1]>last[0]?last[0]+1:last[0]-1)}}
 render();
 </script>
-<script src="/online.js?v=2"></script>
+<script src="/online.js?v=3"></script>
 </body></html>

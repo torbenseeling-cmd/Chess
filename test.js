@@ -19,11 +19,12 @@ test('Online: two players, turn order, illegal moves, private credentials, sync 
   assert.equal((await call('claim',{...w,rev:m2.state.rev}))[0],400);
   assert.equal((await fetch(base+'/')).status,200);assert.equal((await fetch(base+'/online.js')).status,200);
   assert.equal((await fetch(base+'/sounds.js')).status,200);
-  for(const [name,size] of [['deep-wind',4144],['victory',6913]]){
+  for(const [name,size] of [['deep-wind',4144]]){
    const audio=await fetch(base+'/sounds/'+name+'.mp3');
    assert.equal(audio.status,200);assert.equal(audio.headers.get('content-type'),'audio/mpeg');
    assert.equal((await audio.arrayBuffer()).byteLength,size);
   }
+  for(const name of ['victory','defeat'])assert.equal((await fetch(base+'/sounds/'+name+'.mp3')).status,404);
  }finally{await new Promise(resolve=>server.close(resolve))}
 });
 
