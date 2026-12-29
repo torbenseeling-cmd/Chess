@@ -18,12 +18,12 @@
  }
  // Mobile browsers require the first trusted gesture before sound can play.
  for(const type of ['pointerup','click','keydown'])document.addEventListener(type,unlock,true);
- function play(buffer,when){
+ function play(buffer,when,offset=0){
   if(!buffer||!context)return;
   const source=context.createBufferSource();
   source.buffer=buffer;source.connect(context.destination);
   sources.add(source);source.onended=()=>{sources.delete(source);source.disconnect()};
-  try{source.start(when)}catch{sources.delete(source);source.disconnect()}
+  try{source.start(when,offset)}catch{sources.delete(source);source.disconnect()}
  }
  async function move(checkmate=false){
   if(!context||!buffers)return;
@@ -34,7 +34,8 @@
    if(token!==generation||context.state!=='running')return;
    const now=context.currentTime;
    play(wind,now);
-   if(checkmate)play(victory,now+0.6);
+   // Skip the screen recording's initial click and silence; preserve the victory attack.
+   if(checkmate)play(victory,now+0.6,0.32);
   }catch{} // Audio failures must never interrupt a chess game.
  }
  function stop(){

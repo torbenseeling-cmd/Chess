@@ -34,15 +34,15 @@ test('Sound effects: gesture unlock, one wind per move, delayed victory, and sto
   constructor(){this.state='suspended';this.currentTime=12;this.destination={}}
   async resume(){this.state='running'}
   async decodeAudioData(bytes){return {name:bytes.name}}
-  createBufferSource(){return {connect(){},disconnect(){},start(t){calls.push([this.buffer.name,t])},stop(){stops.push(this.buffer.name);this.onended?.()}}}
+  createBufferSource(){return {connect(){},disconnect(){},start(t,offset){calls.push([this.buffer.name,t,offset])},stop(){stops.push(this.buffer.name);this.onended?.()}}}
  }
  const window={AudioContext:AudioMock};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'sounds.js'),'utf8'),{window,document:{addEventListener:(type,fn)=>events[type]=fn},fetch:async url=>({ok:true,arrayBuffer:async()=>({name:url})})});
  await window.chessSounds.move();assert.equal(calls.length,0);
  events.click();await window.chessSounds.move();
- assert.deepEqual(calls,[['/sounds/deep-wind.mp3',12]]);
+ assert.deepEqual(calls,[['/sounds/deep-wind.mp3',12,0]]);
  await window.chessSounds.move(true);
- assert.deepEqual(calls.slice(1),[['/sounds/deep-wind.mp3',12],['/sounds/victory.mp3',12.6]]);
+ assert.deepEqual(calls.slice(1),[['/sounds/deep-wind.mp3',12,0],['/sounds/victory.mp3',12.6,0.32]]);
  window.chessSounds.stop();assert.equal(stops.length,3);
  const pending=window.chessSounds.move(true);window.chessSounds.stop();await pending;
  assert.equal(calls.length,3);
