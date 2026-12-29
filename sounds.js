@@ -3,7 +3,7 @@
  'use strict';
  const AudioCtor=window.AudioContext||window.webkitAudioContext;
  if(!AudioCtor)return;
- const urls=['/sounds/deep-wind.mp3','/sounds/victory.mp3'];
+ const urls=['/sounds/deep-wind.mp3','/sounds/victory.mp3','/sounds/defeat.mp3'];
  const files=urls.map(url=>fetch(url).then(r=>{if(!r.ok)throw Error('Sound unavailable');return r.arrayBuffer()}).catch(()=>null));
  let context=null,buffers=null,activation=Promise.resolve(),generation=0;
  const sources=new Set();
@@ -30,12 +30,12 @@
   const token=generation;
   try{
    await activation;
-   const [wind,victory]=await buffers;
+   const [wind,victory,defeat]=await buffers;
    if(token!==generation||context.state!=='running')return;
    const now=context.currentTime;
    play(wind,now);
    // Skip the screen recording's initial click and silence; preserve the victory attack.
-   if(checkmate)play(victory,now+0.6,0.32);
+   if(checkmate==='defeat')play(defeat,now+0.6);else if(checkmate===true||checkmate==='victory')play(victory,now+0.6,0.32);
   }catch{} // Audio failures must never interrupt a chess game.
  }
  async function victory(){
@@ -48,10 +48,20 @@
    play(clip,context.currentTime,0.32);
   }catch{}
  }
+ async function defeat(){
+  if(!context||!buffers)return;
+  const token=generation;
+  try{
+   await activation;
+   const [,,clip]=await buffers;
+   if(token!==generation||context.state!=='running')return;
+   play(clip,context.currentTime);
+  }catch{}
+ }
  function stop(){
   generation++;
   for(const source of sources){try{source.stop()}catch{}}
   sources.clear();
  }
- window.chessSounds={move,victory,stop};
+ window.chessSounds={move,victory,defeat,stop};
 })();

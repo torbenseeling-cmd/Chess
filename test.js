@@ -50,4 +50,7 @@ test('Sound effects: gesture unlock, one wind per move, delayed victory, and sto
  assert.deepEqual(calls.slice(3),[['/sounds/victory.mp3',12,0.32]]);
  const pendingVictory=window.chessSounds.victory();window.chessSounds.stop();await pendingVictory;
  assert.equal(calls.length,4);
+ await window.chessSounds.move('defeat');
+ await window.chessSounds.defeat();
+ assert.deepEqual(calls.slice(4),[['/sounds/deep-wind.mp3',12,0],['/sounds/defeat.mp3',12.6,0],['/sounds/defeat.mp3',12,0]]);
 });

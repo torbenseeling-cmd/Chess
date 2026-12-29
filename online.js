@@ -48,8 +48,8 @@ function applyOnline(state){
  if(changed){
   h=[start()];moves=[];for(const m of state.moves){let s=g();moves.push({m,label:moveLabel(s,m)});h.push(apply(s,m))}
   last=moves.at(-1)?.m||null;claimed=state.claimed||'';selected=-1;pending=null;report='';render(oldCount+1===moves.length&&!!last);
-  if(wasSynced&&moves.length>oldCount)window.chessSounds?.move(check(g())&&!legal(g()).length&&onlineRoom.color===-g().t);
-  if(wasSynced&&!previousClaim&&claimed==='Zeit abgelaufen · '+(onlineRoom.color===1?'Weiß':'Schwarz')+' gewinnt')window.chessSounds?.victory();
+  if(wasSynced&&moves.length>oldCount)window.chessSounds?.move(check(g())&&!legal(g()).length?(onlineRoom.color===-g().t?'victory':'defeat'):false);
+  if(wasSynced&&!previousClaim&&claimed.startsWith('Zeit abgelaufen · ')){if(claimed==='Zeit abgelaufen · '+(onlineRoom.color===1?'Weiß':'Schwarz')+' gewinnt')window.chessSounds?.victory();else window.chessSounds?.defeat();}
  }else updateOnlineClocks();
 }
 function updateOnlineClocks(){
