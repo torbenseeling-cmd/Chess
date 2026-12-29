@@ -38,10 +38,20 @@
    if(checkmate)play(victory,now+0.6,0.32);
   }catch{} // Audio failures must never interrupt a chess game.
  }
+ async function victory(){
+  if(!context||!buffers)return;
+  const token=generation;
+  try{
+   await activation;
+   const [,clip]=await buffers;
+   if(token!==generation||context.state!=='running')return;
+   play(clip,context.currentTime,0.32);
+  }catch{}
+ }
  function stop(){
   generation++;
   for(const source of sources){try{source.stop()}catch{}}
   sources.clear();
  }
- window.chessSounds={move,stop};
+ window.chessSounds={move,victory,stop};
 })();

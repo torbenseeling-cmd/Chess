@@ -46,4 +46,8 @@ test('Sound effects: gesture unlock, one wind per move, delayed victory, and sto
  window.chessSounds.stop();assert.equal(stops.length,3);
  const pending=window.chessSounds.move(true);window.chessSounds.stop();await pending;
  assert.equal(calls.length,3);
+ await window.chessSounds.victory();
+ assert.deepEqual(calls.slice(3),[['/sounds/victory.mp3',12,0.32]]);
+ const pendingVictory=window.chessSounds.victory();window.chessSounds.stop();await pendingVictory;
+ assert.equal(calls.length,4);
 });

@@ -44,11 +44,12 @@ async function enterOnline(action,data){
 }
 function applyOnline(state){
  if(!onlineRoom||state.rev<onlineRev)return;
- let changed=state.rev!==onlineRev,oldCount=moves.length,wasSynced=onlineRev>=0;onlineRev=state.rev;onlineReady=state.ready;seconds=state.seconds;onlineClockBase=state.clocks;onlineClockStamp=performance.now();onlineActive=state.active;clocks=state.clocks.map(x=>Math.ceil(x/1000));
+ let changed=state.rev!==onlineRev,oldCount=moves.length,wasSynced=onlineRev>=0,previousClaim=claimed;onlineRev=state.rev;onlineReady=state.ready;seconds=state.seconds;onlineClockBase=state.clocks;onlineClockStamp=performance.now();onlineActive=state.active;clocks=state.clocks.map(x=>Math.ceil(x/1000));
  if(changed){
   h=[start()];moves=[];for(const m of state.moves){let s=g();moves.push({m,label:moveLabel(s,m)});h.push(apply(s,m))}
   last=moves.at(-1)?.m||null;claimed=state.claimed||'';selected=-1;pending=null;report='';render(oldCount+1===moves.length&&!!last);
   if(wasSynced&&moves.length>oldCount)window.chessSounds?.move(check(g())&&!legal(g()).length);
+  if(wasSynced&&!previousClaim&&claimed==='Zeit abgelaufen · '+(onlineRoom.color===1?'Weiß':'Schwarz')+' gewinnt')window.chessSounds?.victory();
  }else updateOnlineClocks();
 }
 function updateOnlineClocks(){
