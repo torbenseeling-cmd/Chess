@@ -8,7 +8,7 @@
 @keyframes mate-pulse{0%,100%{opacity:.1}50%{opacity:.9}}
 @media(prefers-reduced-motion:reduce){#minima .sq.mated::before{animation:none;opacity:.7}}
 /* Subtle king-only warning while in check, never during checkmate. */
-#minima .piece.in-check{scale:1.2;transform-origin:center;animation:king-warning .26s ease-in-out infinite}
+#minima .piece.in-check{scale:1.4;transform-origin:center;animation:king-warning .26s ease-in-out infinite}
 @keyframes king-warning{0%,100%{translate:0 0}25%{translate:1.2px 0}75%{translate:-1.2px 0}}
 @media(prefers-reduced-motion:reduce){#minima .piece.in-check{animation:none}}
 /* Stalemate: both kings pulse gold, without an outcome sound. */
