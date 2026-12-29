@@ -1,0 +1,12 @@
+{
+  "name": "minimal-chess",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check online.js && node --test test.js"
+  }
+}
